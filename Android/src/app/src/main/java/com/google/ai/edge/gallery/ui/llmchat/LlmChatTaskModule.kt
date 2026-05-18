@@ -132,6 +132,10 @@ constructor(
       curSystemPrompt = uiSystemPrompt,
       showImagePicker = true,
       showAudioPicker = true,
+      autoStartServer = myData.autoStartServer,
+      serverToken = myData.serverToken,
+      allowLanNoAuth = myData.allowLanNoAuth,
+      lanNoAuthSubnetCidr = myData.lanNoAuthSubnetCidr,
       onSystemPromptChanged = { newPrompt ->
         val selectedModel = myData.modelManagerViewModel.uiState.value.selectedModel
         viewModel.applySystemPromptChange(

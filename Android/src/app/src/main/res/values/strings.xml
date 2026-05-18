@@ -762,4 +762,36 @@
   <string name="task_desc_tiny_garden" translatable="true" description="Description for the Tiny Garden task.">Use natural language to plant, water, and harvest in this fully offline mini-game.\n\nNote: This is powered by the experimental FunctionGemma model optimized for latency. Due to its compact size (270M), it works well on simple instructions but responses may vary to more complex interactions.</string>
   <!-- Short description for the Tiny Garden task. [CHAR_LIMIT=35] -->
   <string name="task_short_desc_tiny_garden" translatable="true" description="Short description for the Tiny Garden task.">Use natural language to plant</string>
+  <string name="phone_server_title" translatable="false">HTTP Server</string>
+  <string name="phone_server_subtitle" translatable="false">Start and stop the phone-hosted OpenAI-compatible server</string>
+  <string name="phone_server_status_running" translatable="false">Running</string>
+  <string name="phone_server_status_starting" translatable="false">Starting</string>
+  <string name="phone_server_status_stopped" translatable="false">Stopped</string>
+  <string name="phone_server_status_error" translatable="false">Error</string>
+  <string name="phone_server_status_label" translatable="false">Status</string>
+  <string name="phone_server_active_model_label" translatable="false">Active model</string>
+  <string name="phone_server_endpoint_label" translatable="false">LAN endpoint</string>
+  <string name="phone_server_listen_hint" translatable="false">Start the server to expose the current model over HTTP on your LAN.</string>
+  <string name="phone_server_stop" translatable="false">Stop server</string>
+  <string name="phone_server_start" translatable="false">Start server</string>
+  <string name="phone_server_starting_model" translatable="false">Loading model…</string>
+  <string name="phone_server_bind_address_label" translatable="false">Listen on</string>
+  <string name="phone_server_bind_address_auto" translatable="false">Automatic</string>
+  <string name="phone_server_bind_address_hint" translatable="false">Choose the network interface or address to bind the server to.</string>
+  <string name="phone_server_port_label" translatable="false">Port</string>
+  <string name="phone_server_auto_start_label" translatable="false">Auto-start</string>
+  <string name="phone_server_auto_start_hint" translatable="false">Choose when Gallery should start the server automatically.</string>
+  <string name="phone_server_auto_start_disabled" translatable="false">No auto-start</string>
+  <string name="phone_server_auto_start_app_launch" translatable="false">Start on app launch</string>
+  <string name="phone_server_auto_start_always_on" translatable="false">Always on</string>
+  <string name="phone_server_advanced_settings_label" translatable="false">Advanced settings</string>
+  <string name="phone_server_stateful_http_responses_label" translatable="false">Stateful HTTP responses</string>
+  <string name="phone_server_stateful_http_responses_hint" translatable="false">Remember HTTP responses so previous_response_id can resume a conversation.</string>
+  <string name="phone_server_stateful_http_responses_operational_on" translatable="false">Live status: operational</string>
+  <string name="phone_server_stateful_http_responses_operational_off" translatable="false">Live status: not operational</string>
+  <string name="phone_server_stateful_http_responses_operational_unknown" translatable="false">Live status: checking…</string>
+  <string name="phone_server_max_cached_http_sessions_label" translatable="false">Max cached HTTP sessions</string>
+  <string name="phone_server_max_cached_http_sessions_hint" translatable="false">Limit how many HTTP sessions stay warm in memory.</string>
+  <string name="phone_server_http_session_idle_timeout_label" translatable="false">HTTP session idle timeout (minutes)</string>
+  <string name="phone_server_http_session_idle_timeout_hint" translatable="false">Drop cached HTTP sessions after this many idle minutes.</string>
 </resources>
