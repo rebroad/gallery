@@ -136,6 +136,16 @@ def start_gallery_app() -> None:
 
 
 def ensure_phone_server_started(url: str, timeout_seconds: int) -> None:
+    # Do not bring Gallery's main activity to the foreground when the server is
+    # already healthy. Navigating away from an active chat screen can clean up
+    # its model instance while the foreground HTTP service remains running.
+    try:
+        health = request_json(f"{url}/health", timeout=5)
+        if health.status == 200 and health.body.get("status") == "ok":
+            return
+    except Exception:
+        pass
+
     start_gallery_app()
     deadline = time.monotonic() + timeout_seconds
     clicked_start = False
