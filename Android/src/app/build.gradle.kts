@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-import java.io.ByteArrayOutputStream
 import java.io.File
 
 plugins {
@@ -29,26 +28,6 @@ plugins {
   alias(libs.plugins.oss.licenses)
   alias(libs.plugins.ksp)
   kotlin("kapt")
-}
-
-fun Project.gitOutput(vararg args: String): String? {
-  val stdout = ByteArrayOutputStream()
-  return runCatching {
-    exec {
-      commandLine("git", *args)
-      standardOutput = stdout
-      errorOutput = stdout
-      isIgnoreExitValue = true
-    }
-    stdout.toString().trim().takeIf { it.isNotEmpty() }
-  }.getOrNull()
-}
-
-fun Project.gitVersionName(baseVersion: String): String {
-  val shortHash = gitOutput("rev-parse", "--short=12", "HEAD") ?: "nogit"
-  val dirtySuffix =
-    if ((gitOutput("status", "--porcelain", "--untracked-files=all") ?: "").isNotBlank()) "+" else ""
-  return "$baseVersion-$shortHash$dirtySuffix"
 }
 
 fun Project.localLiteRtLmJar(): File =
@@ -208,8 +187,8 @@ dependencies {
 
 tasks.matching { it.name.startsWith("pre") && it.name.endsWith("Build") }.configureEach {
   if (useLocalLiteRtLm) {
-    dependsOn(extractLocalLiteRtLmJni)
-    dependsOn(extractLocalLiteRtLmNativeLibs)
+    extractLocalLiteRtLmJni?.let { dependsOn(it) }
+    extractLocalLiteRtLmNativeLibs?.let { dependsOn(it) }
   }
 }
 
