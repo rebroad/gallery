@@ -30,6 +30,19 @@ plugins {
   kotlin("kapt")
 }
 
+fun Project.gitVersionName(baseVersion: String): String {
+  val shortHash =
+    providers
+      .exec {
+        commandLine("git", "rev-parse", "--short=10", "HEAD")
+      }
+      .standardOutput
+      .asText
+      .get()
+      .trim()
+  return "$baseVersion-$shortHash"
+}
+
 fun Project.localLiteRtLmJar(): File =
   rootDir.toPath()
     .resolve("../../../LiteRT-LM.build/bazel-bin/kotlin/java/com/google/ai/edge/litertlm/litertlm-jvm.jar")
@@ -84,7 +97,7 @@ android {
     minSdk = 31
     targetSdk = 37
     versionCode = 40
-    versionName = "1.0.18"
+    versionName = gitVersionName("1.0.18")
 
     // Needed for HuggingFace auth workflows.
     // Use the scheme of the "Redirect URLs" in HuggingFace app.
