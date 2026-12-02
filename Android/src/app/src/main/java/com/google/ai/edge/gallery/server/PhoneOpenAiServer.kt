@@ -284,7 +284,7 @@ private fun collectBindableLanAddresses(): List<Inet4Address> {
   val interfaces = NetworkInterface.getNetworkInterfaces() ?: return emptyList()
   val candidates = mutableListOf<Inet4Address>()
   for (networkInterface in interfaces) {
-    if (!networkInterface.isUp || networkInterface.isLoopback || networkInterface.isVirtual) {
+    if (!networkInterface.isUp || networkInterface.isLoopback) {
       continue
     }
     val addresses = networkInterface.inetAddresses
